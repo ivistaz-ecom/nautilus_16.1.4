@@ -15,6 +15,23 @@ export default function Page() {
   return (
     <>
       <NextSeo {...seoField} />
+      <script
+        id="ajay-krishnamani-person-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": "https://www.nautilusshipping.com/about-us/team#ajay-krishnamani",
+            name: "Ajay Krishnamani",
+            jobTitle: "Co-Founder & Managing Director",
+            image: "https://www.nautilusshipping.com/about-us/member/Ajay.jpg",
+            worksFor: {
+              "@id": "https://www.nautilusshipping.com/#organization",
+            },
+          }),
+        }}
+      />
       <Team />
     </>
   )
