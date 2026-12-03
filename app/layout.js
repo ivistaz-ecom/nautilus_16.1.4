@@ -89,6 +89,64 @@ export default function RootLayout({ children }) {
         </noscript>
         {/* End Google Tag Manager (noscript) */}
 
+        <script
+          id="organization-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": "https://www.nautilusshipping.com/#organization",
+              name: "Nautilus Shipping",
+              url: "https://www.nautilusshipping.com/",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://www.nautilusshipping.com/logo.png",
+                contentUrl: "https://www.nautilusshipping.com/logo.png",
+                caption: "Nautilus Shipping",
+              },
+              description:
+                "Nautilus Shipping provides ship management and marine services, including ship management, crew management, inspection and commercial services for ship owners.",
+              email: "hello@nautilusshipping.com",
+              telephone: "+91-44-4684-9999",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "1st Floor, Maalavika Centre, 144/145, Kodambakkam High Road, Nungambakkam",
+                addressLocality: "Chennai",
+                addressRegion: "Tamil Nadu",
+                postalCode: "600034",
+                addressCountry: "IN",
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+91-44-4684-9999",
+                email: "hello@nautilusshipping.com",
+                contactType: "customer service",
+              },
+              founder: [
+                {
+                  "@type": "Person",
+                  "@id": "https://www.nautilusshipping.com/about-us/team#ajay-krishnamani",
+                  name: "Ajay Krishnamani",
+                  jobTitle: "Co-Founder & Managing Director",
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://www.nautilusshipping.com/about-us/team#narayan-rajan",
+                  name: "Narayan Rajan",
+                  jobTitle: "Co-Founder & Managing Director",
+                },
+              ],
+              sameAs: [
+                "https://www.linkedin.com/company/nautilusshipping/",
+                "https://www.instagram.com/nautilusshipping",
+                "https://x.com/Nautilushipping",
+                "https://www.youtube.com/@NautilusShippingIndia",
+              ],
+            }),
+          }}
+        />
         <ScrollToTop />
         <Script id="disable-scroll-restoration" strategy="afterInteractive">
           {`

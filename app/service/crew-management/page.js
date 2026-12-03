@@ -14,6 +14,28 @@ export default function Page() {
   return (
     <>
       <NextSeo {...seoField} />
+      <script
+        id="crew-management-service-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": "https://www.nautilusshipping.com/service/crew-management#service",
+            name: "Crew Management",
+            serviceType: "Crew Management",
+            url: "https://www.nautilusshipping.com/service/crew-management",
+            description:
+              "Crew recruitment, training and welfare-focused support to provide skilled, dependable crews for every voyage.",
+            provider: {
+              "@type": "Organization",
+              "@id": "https://www.nautilusshipping.com/#organization",
+              name: "Nautilus Shipping",
+              url: "https://www.nautilusshipping.com/",
+            },
+          }),
+        }}
+      />
       <CrewManagement />
     </>
   )
