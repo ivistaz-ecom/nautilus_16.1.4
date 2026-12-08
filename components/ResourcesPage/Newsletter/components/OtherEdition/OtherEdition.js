@@ -45,22 +45,10 @@ const oldEditions = [
         link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2026/February/Nautilus_Feb_Newsletter.pdf",
       },
       {
-        title: "Aging Vessels: Balancing Legacy and Innovation",
-        date: "January 2025",
-        image: "/resources/image01.png",
-        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/January%20Nautilus%20Newsletter%20Compressed.pdf",
-      },
-      {
-        title: "The Changing Tide: A Look at Maritime's Biggest Shifts",
-        date: "March 2025",
-        image: "/resources/March-Newsletter.webp",
-        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/Nautilus-March-Newsletter.pdf",
-      },
-      {
-        title: "The Hands That Move the World",
-        date: "July 2025",
-        image: "/resources/Nautilus_July_Newsletter.jpg",
-        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/july-newsletter-updated.pdf",
+        title: "The Year Behind Us. The Course Ahead.",
+        date: "November 2025",
+        image: "/resources/nov-newsletter.webp",
+        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/Newsletter-November-2025.pdf",
       },
       {
         title: "For The Sea, For The Future - World Maritime Day",
@@ -69,10 +57,22 @@ const oldEditions = [
         link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/Newsletter-September-2025.pdf",
       },
       {
-        title: "The Year Behind Us. The Course Ahead.",
-        date: "November 2025",
-        image: "/resources/nov-newsletter.webp",
-        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/Newsletter-November-2025.pdf",
+        title: "The Hands That Move the World",
+        date: "July 2025",
+        image: "/resources/Nautilus_July_Newsletter.jpg",
+        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/july-newsletter-updated.pdf",
+      },
+      {
+        title: "The Changing Tide: A Look at Maritime's Biggest Shifts",
+        date: "March 2025",
+        image: "/resources/March-Newsletter.webp",
+        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/Nautilus-March-Newsletter.pdf",
+      },
+      {
+        title: "Aging Vessels: Balancing Legacy and Innovation",
+        date: "January 2025",
+        image: "/resources/image01.png",
+        link: "https://nautilusshipping.blr1.cdn.digitaloceanspaces.com/NL/2025/January%20Nautilus%20Newsletter%20Compressed.pdf",
       },
      
     ],
