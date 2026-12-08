@@ -1,5 +1,17 @@
 export const eventCarousels = [
   {
+    title: "Nautilus Shipping Welcomes Its First Women NCV Deck Cadets",
+    description: [
+      "On December 4, 2026, Nautilus Shipping marked a proud moment in its journey. We welcomed Radhika Nawkar and Yutika Patil, our first women Near Coastal Voyage (NCV) deck cadets, aboard JSW Fatehgad.",
+      "This milestone belongs to Nautilus Shipping and JSW Shipping & Logistics together. Our partnership made this opportunity possible, and we share the pride of seeing Radhika and Yutika take their first steps on deck.",
+      "Women remain underrepresented in seafaring, particularly in shipboard roles. Every woman who chooses a career at sea helps change that picture and shows the next generation what is possible. We hope their journey will encourage many more young women to follow.",
+    ],
+    image: {
+      src: "/resources/events/nautilus_women_at_sea.png",
+      alt: "Radhika Nawkar and Yutika Patil, Nautilus Shipping’s first women NCV deck cadets, aboard JSW Fatehgad",
+    },
+  },
+  {
     title: "Nautilus Kochi Seafarers Meet",
     description:
       "We had the pleasure of celebrating an important milestone for Nautilus in Kochi. Following the inauguration of our new office, we hosted an evening with the local seafaring community on 31st May at Avenue Regent Hotel, bringing together around 60 seafarers for a memorable celebration. The gathering provided a wonderful opportunity to reconnect with the seafaring community, strengthen existing relationships, and reaffirm Nautilus' commitment to supporting maritime professionals in the region as we continue to grow our presence in Kochi.",

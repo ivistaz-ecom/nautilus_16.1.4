@@ -4,12 +4,14 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const EventCarousel = ({ title, description, slides, video }) => {
+const EventCarousel = ({ title, description, slides, video, image }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
   const hasSlides = Boolean(slides?.length);
+  const hasImage = Boolean(image?.src);
+  const paragraphs = Array.isArray(description) ? description : [description];
 
   useEffect(() => {
     if (!hasSlides || isPaused) return;
@@ -33,7 +35,7 @@ const EventCarousel = ({ title, description, slides, video }) => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          videoEl.play().catch(() => {});
+          videoEl.play().catch(() => { });
         } else {
           videoEl.pause();
         }
@@ -56,6 +58,37 @@ const EventCarousel = ({ title, description, slides, video }) => {
 
   const currentData = slides?.[currentSlide];
 
+  if (hasImage && !video?.src && !hasSlides) {
+    return (
+      <div className="lg:px-0 lg:pb-20 pb-5 max-w-screen-lg w-full mx-auto pt-5">
+        <div className="max-w-screen-lg w-full mx-auto flex flex-col lg:flex-row-reverse items-center lg:items-start gap-10 px-3 md:px-0">
+          <div className="flex justify-center">
+            <Image
+              src={image.src}
+              alt={image.alt || title}
+              width={475}
+              height={475}
+              className="w-full h-auto max-w-[475px] lg:w-auto"
+            />
+          </div>
+          <div className="space-y-4 lg:space-y-10 text-left">
+            <h2 className="text-xl md:text-3xl font-light tracking-wider">
+              {title}
+            </h2>
+            <div className="space-y-4">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-sm md:text-lg font-light">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+        <hr className="w-full border-gray-400 mt-14" />
+      </div>
+    );
+  }
+
   return (
     <div
       ref={sectionRef}
@@ -63,37 +96,36 @@ const EventCarousel = ({ title, description, slides, video }) => {
       onMouseEnter={hasSlides ? () => setIsPaused(true) : undefined}
       onMouseLeave={hasSlides ? () => setIsPaused(false) : undefined}
     >
-      <div className="max-w-screen-lg w-full mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-10 px-3 md:px-0 ">
-        <div className="flex flex-col lg:flex-row gap-10">
-          <div className="lg:w-[55%] w-full relative rounded-lg">
+      <div className="max-w-screen-lg w-full mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-10 px-3 md:px-0">
+        <div
+          className="flex justify-center lg:justify-start"
+          style={{ width: "min(100%, 475px)", flexShrink: 0 }}
+        >
+          <div className="w-full">
             {video?.src ? (
-              <div className="w-full max-w-[485px] relative">
-                <div className="absolute inset-0 -z-10 bg-primary blur opacity-50 rounded-lg"></div>
-                <div className="absolute inset-0 -z-20 bg-secondary blur-2xl opacity-50 rounded-lg"></div>
-                <video
-                  ref={videoRef}
-                  className="w-full max-w-[485px] lg:w-auto aspect-[475/427] object-cover rounded-lg relative mt-2"
-                  width={480}
-                  height={600}
-                  loop
-                  playsInline
-                  controls
-                  muted
-                  preload="none"
-                  aria-label={video.ariaLabel}
-                >
-                  <source src={video.src} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            ) : (
+              <video
+                ref={videoRef}
+                className="w-full h-auto rounded-lg"
+                width={475}
+                height={427}
+                loop
+                playsInline
+                controls
+                muted
+                preload="none"
+                aria-label={video.ariaLabel}
+              >
+                <source src={video.src} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            ) : hasSlides && currentData ? (
               <>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentData.id}
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.4 }}
                     className="w-full"
                   >
@@ -102,12 +134,12 @@ const EventCarousel = ({ title, description, slides, video }) => {
                       alt={currentData.alt}
                       width={475}
                       height={475}
-                      className="h-auto w-full max-w-[475px] lg:w-auto"
+                      className="h-auto w-full"
                     />
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="flex items-center justify-center gap-4 mt-6 lg:hidden">
+                <div className="flex items-center justify-center gap-4 mt-6 w-full">
                   <button
                     onClick={prevSlide}
                     className="p-3 hover:bg-gray-100 rounded-full transition-colors"
@@ -118,9 +150,8 @@ const EventCarousel = ({ title, description, slides, video }) => {
                     {slides.map((_, idx) => (
                       <div
                         key={idx}
-                        className={`w-2 h-2 rounded-full transition-all ${
-                          currentSlide === idx ? "bg-secondary" : "bg-gray-300"
-                        }`}
+                        className={`w-2 h-2 rounded-full transition-all ${currentSlide === idx ? "bg-secondary" : "bg-gray-300"
+                          }`}
                       />
                     ))}
                   </div>
@@ -132,16 +163,20 @@ const EventCarousel = ({ title, description, slides, video }) => {
                   </button>
                 </div>
               </>
-            )}
+            ) : null}
           </div>
+        </div>
 
-          <div className="flex flex-col flex-1 gap-5 items-end justify-between lg:w-[45%] w-full">
-            <div className="space-y-4 lg:space-y-10 text-left">
-              <h2 className="text-xl md:text-3xl font-light tracking-wider">
-                {title}
-              </h2>
-              <p className="text-sm md:text-lg font-light">{description}</p>
-            </div>
+        <div className="min-w-0 flex-1 space-y-4 lg:space-y-10 text-left">
+          <h2 className="text-xl md:text-3xl font-light tracking-wider">
+            {title}
+          </h2>
+          <div className="space-y-4">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-sm md:text-lg font-light">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </div>

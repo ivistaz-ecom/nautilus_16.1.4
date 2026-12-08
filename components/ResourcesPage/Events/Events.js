@@ -20,6 +20,7 @@ const Events = () => {
           description={carousel.description}
           slides={carousel.slides}
           video={carousel.video}
+          image={carousel.image}
         />
       ))}
       <EventsItem />
