@@ -8,7 +8,6 @@ const MENU = {
   services: [
     { href: "/service/ship-management", label: "Ship Management" },
     { href: "/service/crew-management", label: "Crew Management" },
-    { href: "/service/inspection", label: "Inspection" },
     { href: "/service/commercial-services", label: "Commercial Services" },
     { href: "/service/naval-services", label: "Naval Services" },
   ],

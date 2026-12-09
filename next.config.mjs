@@ -80,7 +80,12 @@ const nextConfig = {
       },
       {
         source: "/inspection",
-        destination: "/service/inspection",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/service/inspection",
+        destination: "/",
         permanent: true,
       },
       {

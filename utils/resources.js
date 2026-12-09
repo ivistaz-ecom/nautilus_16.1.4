@@ -64,12 +64,6 @@ export const ourExpertiseList = [
     link: "/service/crew-management",
   },
   {
-    title: "Inspections",
-    desc: "Our detailed pre-purchase and safety audits safeguard your fleet’s compliance and performance.",
-    imageUrl: "/home-page/our-marine-services/image03.webp",
-    link: "/service/inspection",
-  },
-  {
     title: "Commercial Services",
     desc: "Tailored chartering strategies and operational support that maximize profitability.",
     imageUrl: "/home-page/our-marine-services/image04.webp",
@@ -224,7 +218,6 @@ export const helpfulLinksList = [
 export const servicesList = [
   { name: "Ship Management", path: "/service/ship-management" },
   { name: "Crew Management", path: "/service/crew-management" },
-  { name: "Inspection", path: "/service/inspection" },
   { name: "Commercial Services", path: "/service/commercial-services" },
   { name: "Naval Services", path: "/service/naval-services" },
 ]
@@ -241,12 +234,6 @@ export const ourMarineServicesList = [
     desc: "Ensuring skilled and dependable crews for every voyage through expert recruitment, training, and welfare-focused support. Our crew services are designed to deliver excellence at sea.",
     imageUrl: "/home-page/our-marine-services/image02.webp",
     link: "/service/crew-management",
-  },
-  {
-    title: "Inspection",
-    desc: "Conducting thorough inspections to uphold vessel safety, performance, and compliance with industry standards.",
-    imageUrl: "/home-page/our-marine-services/image03.webp",
-    link: "/service/inspection",
   },
   {
     title: "Commercial Services",
