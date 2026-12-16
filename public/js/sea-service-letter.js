@@ -36,8 +36,113 @@ const VESSEL_REGISTER = {
   "JSW RATANGAD": { imo: "9899167", type: "GENERAL CARGO", grt: "5833", powerKw: "2400", flag: "INDIA", trade: "NCV" }
 };
 
-/* Same rank list as the Careers form on nautilusshipping.com, so crew ops sees one vocabulary */
-const RANKS = ["Captain (Master)","Chief Officer (Chief Mate)","Second Officer (Second Mate)","Third Officer (Third Mate)","Junior Officer","Deck Cadet","Chief Engineer","Second Engineer","Third Engineer","Fourth Engineer","TME","Electrical Officer (EO)","Electro-Technical Officer (ETO)","Bosun","Able Seaman (AB)","Ordinary Seaman (OS)","Trainee OS","Fitter","Oiler","Wiper","Pumpman","Chief Cook","Cook","Trainee Cook","General Steward","Steward","NCV Master","NCV Mate (Chief Officer)","NCV Second Mate","NCV Third Mate","NCV Junior Officer","NCV Chief Engineer","NCV Second Engineer","NCV Third Engineer","NCV Fourth Engineer"];
+/* Rank list from NEMO (NEMO - RANKs.xlsx), in sheet order */
+const RANKS = [
+  "TRAINEE GP",
+  "DECK RATING",
+  "JUNIOR ENGINEER",
+  "NCV DECK CADET",
+  "NCV ENGINE CADET",
+  "TRAINEE OS",
+  "RIG PAINTER / AB",
+  "RIG LEAD PAINTER / AB",
+  "RIG ROUSTABOUT",
+  "RIG LEAD ROUSTABOUT",
+  "RIG ASSISTANT CRANE OPERATOR",
+  "RIG CRANE OPERATOR",
+  "RIG DECK PUSHER",
+  "RIG WELDER",
+  "RIG RADIO OPERATOR",
+  "RIG MOTORMAN",
+  "RIG MECHANIC",
+  "RIG ELECTRICIAN",
+  "RIG ASSISTANT ELECTRICIAN",
+  "RIG FLOORMAN",
+  "RIG DERRICK MAN",
+  "RIG PUMPMAN",
+  "RIG SENIOR PUMPMAN",
+  "RIG ASSISTANT DRILLER",
+  "RIG ASSISTANT BALLAST CRANE OPERATOR",
+  "RIG BALLAST CRANE OPERATOR",
+  "RIG HEAVY LIFT CRANE OPERATOR",
+  "NAVIGATION HANDLER",
+  "SAFETY OFFICER",
+  "PORT ENGINEER",
+  "MECHANIC",
+  "DREDGE MASTER",
+  "RIGGER",
+  "ELECTRO TECHNICAL OFFICER",
+  "TECHNICIAN",
+  "MEDICAL OFFICER",
+  "IV DECK HAND",
+  "ENGINE MECHANIC",
+  "HYDRAULIC TECHNICIAN",
+  "TUBE OPERATOR",
+  "PIPE OPERATOR",
+  "DPO",
+  "RADIO OFFICER",
+  "FITTER",
+  "JUNIOR OFFICER",
+  "IV 2ND DRIVER",
+  "2ND ASST ENGINEER",
+  "IV OILER",
+  "IV FITTER",
+  "IV MASTER",
+  "IV ENGINEER",
+  "IV SERANG",
+  "IV LASKER",
+  "CRANE OPERATOR",
+  "WELDER",
+  "DREDGER OPERATOR",
+  "TME",
+  "MSM/GS",
+  "COOK",
+  "MTM/OILER",
+  "OS",
+  "IV BOSUN",
+  "TRAINEE GS",
+  "TRAINEE WIPER",
+  "STORE KEEPER",
+  "SUPERNUMERY",
+  "FITTER-ENGINE",
+  "AB",
+  "FITTER-DECK",
+  "GAS ENGINEER",
+  "PANAMA 3RD OFFICER",
+  "PANAMA 2ND OFFICER",
+  "PANAMA CHIEF OFFICER",
+  "PANAMA 4ENG",
+  "PANAMA 3ENG",
+  "PANAMA 2ND ENGINEER",
+  "PANAMA CENG",
+  "PANAMA MASTER",
+  "WIPER",
+  "NCV NWKO",
+  "NCV CHIEF OFFICER",
+  "NCV 4TH ENGINEER",
+  "NCV 3RD ENGINEER",
+  "NCV 2ND ENGINEER",
+  "NCV CHIEF ENGINEER",
+  "NCV MASTER",
+  "TUG MASTER",
+  "TRAINEE E/O",
+  "SECOND COOK",
+  "RPTM CLEANER",
+  "REPAIR TEAM FITTER",
+  "PUMPMAN",
+  "MASTER",
+  "ELECTRICAL OFFICER",
+  "DECK CADET",
+  "CHIEF OFFICER",
+  "CHIEF ENGINEER",
+  "BOSUN",
+  "ADDL. CHIEF ENGINEER",
+  "4TH ENGINEER",
+  "3RD OFFICER",
+  "3RD ENGINEER",
+  "2ND OFFICER",
+  "2ND ENGINEER"
+];
 
 /* =========================================================
    Helpers
@@ -138,8 +243,22 @@ function renderVessels(){
           <span class="err" id="v${i}-name-err"></span>
         </div>
         <div class="field">
-          <label class="req" for="v${i}-rank">Rank on board</label>
-          <select id="v${i}-rank" data-k="rank"><option value="">Select rank</option>${RANKS.map(r=>`<option${r===v.rank?" selected":""}>${esc(r)}</option>`).join("")}</select>
+          <label class="req" id="v${i}-rank-label" for="v${i}-rank">Rank on board</label>
+          <div class="rank-pick${v.rank?" has-value":""}">
+            <button type="button" class="rank-btn" id="v${i}-rank" aria-haspopup="listbox" aria-expanded="false" aria-controls="v${i}-rank-menu">
+              <span class="rank-btn-text">${v.rank?esc(v.rank):"Select rank"}</span>
+              <svg class="rank-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="rank-menu" id="v${i}-rank-menu" role="listbox" aria-labelledby="v${i}-rank-label" hidden>
+              <div class="rank-search-wrap">
+                <input type="search" class="rank-search" placeholder="Search rank" aria-label="Search rank" autocomplete="off" spellcheck="false">
+              </div>
+              <ul class="rank-list">
+                ${RANKS.map(r=>`<li><button type="button" class="rank-opt${r===v.rank?" is-selected":""}" role="option" aria-selected="${r===v.rank?"true":"false"}" data-rank="${esc(r)}">${esc(r)}</button></li>`).join("")}
+              </ul>
+              <p class="rank-empty" hidden>No matching rank</p>
+            </div>
+          </div>
           <span class="err" id="v${i}-rank-err"></span>
         </div>
         <div class="field">
@@ -174,7 +293,73 @@ function setVesselCount(n){
   renderVessels();
 }
 
+function closeRankMenus(except){
+  vesselList.querySelectorAll(".rank-pick.open").forEach(pick=>{
+    if(except && pick===except) return;
+    pick.classList.remove("open","drop-up");
+    const btn = pick.querySelector(".rank-btn");
+    const menu = pick.querySelector(".rank-menu");
+    if(btn) btn.setAttribute("aria-expanded","false");
+    if(menu) menu.hidden = true;
+  });
+}
+function visibleRankOpts(pick){
+  return [...pick.querySelectorAll(".rank-opt")].filter(o=>!o.parentElement.hidden);
+}
+function filterRanks(pick, q){
+  const query = q.trim().toLowerCase();
+  let shown = 0;
+  pick.querySelectorAll(".rank-opt").forEach(opt=>{
+    const match = !query || opt.dataset.rank.toLowerCase().includes(query);
+    opt.parentElement.hidden = !match;
+    if(match) shown++;
+  });
+  const empty = pick.querySelector(".rank-empty");
+  if(empty) empty.hidden = shown>0;
+}
+function openRankMenu(pick){
+  closeRankMenus(pick);
+  const btn = pick.querySelector(".rank-btn");
+  const menu = pick.querySelector(".rank-menu");
+  pick.classList.add("open");
+  btn.setAttribute("aria-expanded","true");
+  menu.hidden = false;
+  const spaceBelow = window.innerHeight - btn.getBoundingClientRect().bottom;
+  pick.classList.toggle("drop-up", spaceBelow < 280 && btn.getBoundingClientRect().top > spaceBelow);
+  const search = pick.querySelector(".rank-search");
+  if(search){ search.value = ""; filterRanks(pick, ""); search.focus(); }
+  const selected = pick.querySelector(".rank-opt.is-selected");
+  if(selected) selected.scrollIntoView({block:"nearest"});
+}
+function chooseRank(pick, rank){
+  const i = +pick.closest(".vessel").dataset.i;
+  vessels[i].rank = rank;
+  pick.classList.add("has-value");
+  pick.querySelector(".rank-btn-text").textContent = rank;
+  pick.querySelectorAll(".rank-opt").forEach(opt=>{
+    const on = opt.dataset.rank===rank;
+    opt.classList.toggle("is-selected", on);
+    opt.setAttribute("aria-selected", on?"true":"false");
+  });
+  const field = pick.closest(".field");
+  field.classList.remove("invalid");
+  pick.querySelector(".rank-btn").removeAttribute("aria-invalid");
+  closeRankMenus();
+  pick.querySelector(".rank-btn").focus();
+}
+function focusRankOpt(pick, dir, from){
+  const opts = visibleRankOpts(pick);
+  if(!opts.length) return;
+  let idx = from ? opts.indexOf(from) : -1;
+  idx = dir>0 ? Math.min(opts.length-1, idx+1) : Math.max(0, idx-1);
+  opts[idx].focus();
+}
+
 vesselList.addEventListener("input", e=>{
+  if(e.target.classList.contains("rank-search")){
+    filterRanks(e.target.closest(".rank-pick"), e.target.value);
+    return;
+  }
   const card = e.target.closest(".vessel"); if(!card) return;
   const i = +card.dataset.i, k = e.target.dataset.k;
   if(!k || k==="cdcFile") return;
@@ -200,8 +385,64 @@ vesselList.addEventListener("change", e=>{
   e.target.closest(".field").classList.remove("invalid");
 });
 vesselList.addEventListener("click", e=>{
+  const opt = e.target.closest(".rank-opt");
+  if(opt){
+    chooseRank(opt.closest(".rank-pick"), opt.dataset.rank);
+    return;
+  }
+  const rankBtn = e.target.closest(".rank-btn");
+  if(rankBtn){
+    const pick = rankBtn.closest(".rank-pick");
+    if(pick.classList.contains("open")) closeRankMenus();
+    else openRankMenu(pick);
+    return;
+  }
   const r = e.target.closest("[data-remove]"); if(!r) return;
   vessels.splice(+r.dataset.remove,1); renderVessels();
+});
+vesselList.addEventListener("keydown", e=>{
+  const pick = e.target.closest(".rank-pick"); if(!pick) return;
+  const btn = pick.querySelector(".rank-btn");
+  const open = pick.classList.contains("open");
+  if(e.key==="Escape"){
+    if(!open) return;
+    e.preventDefault();
+    closeRankMenus();
+    btn.focus();
+    return;
+  }
+  if(e.target.classList.contains("rank-search")){
+    if(e.key==="ArrowDown"){ e.preventDefault(); focusRankOpt(pick, 1); }
+    else if(e.key==="Enter"){
+      e.preventDefault();
+      const first = visibleRankOpts(pick)[0];
+      if(first) chooseRank(pick, first.dataset.rank);
+    }
+    return;
+  }
+  if(e.target.classList.contains("rank-btn") && (e.key==="ArrowDown" || e.key==="Enter" || e.key===" ")){
+    e.preventDefault();
+    if(open && e.key!=="ArrowDown") closeRankMenus();
+    else if(!open) openRankMenu(pick);
+    if(e.key==="ArrowDown") focusRankOpt(pick, 1);
+    return;
+  }
+  if(e.target.classList.contains("rank-opt")){
+    if(e.key==="ArrowDown" || e.key==="ArrowUp"){
+      e.preventDefault();
+      if(e.key==="ArrowUp" && visibleRankOpts(pick)[0]===e.target){
+        pick.querySelector(".rank-search").focus();
+        return;
+      }
+      focusRankOpt(pick, e.key==="ArrowDown"?1:-1, e.target);
+    }else if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      chooseRank(pick, e.target.dataset.rank);
+    }
+  }
+});
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".rank-pick")) closeRankMenus();
 });
 $("#vcMinus").onclick = ()=>setVesselCount(vessels.length-1);
 $("#vcPlus").onclick  = ()=>setVesselCount(vessels.length+1);
