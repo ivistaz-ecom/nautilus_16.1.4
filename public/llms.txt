@@ -9,7 +9,6 @@
 
 - [Ship Management](https://www.nautilusshipping.com/service/ship-management): Reliable fleet management ensuring safety, efficiency, and compliance, with technical management tailored to each vessel's needs.
 - [Crew Management](https://www.nautilusshipping.com/service/crew-management): Expert recruitment, training, and welfare-focused support drawing on a 100,000+ seafarer database.
-- [Inspection](https://www.nautilusshipping.com/service/inspection): Thorough vessel inspections upholding safety, performance, and compliance with industry standards.
 - [Commercial Services](https://www.nautilusshipping.com/service/commercial-services): Practical commercial solutions to enhance fleet profitability and operational efficiency.
 
 ## Company

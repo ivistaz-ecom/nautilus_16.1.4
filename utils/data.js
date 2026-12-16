@@ -19,11 +19,6 @@ export const navMenu = [
         path: "/service/crew-management",
       },
       {
-        menu: "Inspection",
-        type: "page",
-        path: "/service/inspection",
-      },
-      {
         menu: "Commercial Services",
         type: "page",
         path: "/service/commercial-services",

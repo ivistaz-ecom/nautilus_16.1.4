@@ -190,7 +190,47 @@ body.menu-open{overflow:hidden}
   -webkit-box-shadow:0 0 0 1000px #FFFFFF inset;
   transition:background-color 99999s ease-out 0s
 }
-.ssl-page .field.invalid input, .ssl-page .field.invalid select{border-color:#B3261E}
+.ssl-page .field.invalid input, .ssl-page .field.invalid select, .ssl-page .field.invalid .rank-btn{border-color:#B3261E}
+.ssl-page .rank-pick{position:relative}
+.ssl-page .field:has(.rank-pick.open){position:relative;z-index:2}
+.ssl-page .rank-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font:inherit;font-size:16px;font-weight:500;color:#1D1D1E;background:#FFFFFF;text-align:left;
+  border:1.5px solid #D0DDE1;border-radius:var(--radius-sm);padding:11px 12px;min-height:48px;cursor:pointer
+}
+.ssl-page .rank-btn-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ssl-page .rank-pick:not(.has-value) .rank-btn-text{color:#8A9AA2}
+.ssl-page .rank-chevron{flex:none;width:18px;height:18px;color:#56636A;transition:transform .15s ease}
+.ssl-page .rank-pick.open .rank-chevron{transform:rotate(180deg)}
+.ssl-page .rank-btn:hover{border-color:#56636A}
+.ssl-page .rank-pick.open .rank-btn,
+.ssl-page .rank-btn:focus{border-color:#009EAB;outline:none;box-shadow:0 0 0 3px rgba(0,158,171,.28)}
+.ssl-page .field.invalid .rank-btn:focus{box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.ssl-page .rank-menu{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1;
+  display:flex;flex-direction:column;max-height:320px;overflow:hidden;
+  background:#FFFFFF;color:#1D1D1E;border:1.5px solid #D0DDE1;border-radius:8px;
+  box-shadow:0 18px 40px -18px rgba(7,44,61,.4)
+}
+.ssl-page .rank-pick.drop-up .rank-menu{top:auto;bottom:calc(100% + 6px)}
+.ssl-page .rank-menu[hidden]{display:none}
+.ssl-page .rank-search-wrap{padding:8px;border-bottom:1px solid #E3F2F4;background:#FFFFFF}
+.ssl-page .rank-search{
+  width:100%;font:inherit;font-size:14px;font-weight:500;color:#1D1D1E;background:#F3F7F8;
+  border:1.5px solid #D0DDE1;border-radius:var(--radius-sm);padding:8px 10px;min-height:40px
+}
+.ssl-page .rank-search::placeholder{color:#8A9AA2}
+.ssl-page .rank-search:focus{border-color:#009EAB;outline:none;box-shadow:0 0 0 3px rgba(0,158,171,.28)}
+.ssl-page .rank-list{list-style:none;margin:0;padding:6px;overflow:auto}
+.ssl-page .rank-list li[hidden]{display:none}
+.ssl-page .rank-opt{
+  width:100%;text-align:left;font:inherit;font-size:14px;font-weight:500;line-height:1.35;color:#1D1D1E;
+  background:transparent;border:0;border-radius:4px;padding:9px 10px;cursor:pointer
+}
+.ssl-page .rank-opt:hover, .ssl-page .rank-opt:focus{background:#E3F2F4;color:#072C3D;outline:none}
+.ssl-page .rank-opt.is-selected{background:#009EAB;color:#fff}
+.ssl-page .rank-opt.is-selected:hover, .ssl-page .rank-opt.is-selected:focus{background:#007A85;color:#fff}
+.ssl-page .rank-empty{margin:0;padding:12px 12px 14px;font-size:13px;color:#56636A;text-align:center}
 .ssl-page .field .err{display:none;color:#B3261E;font-size:13px;margin-top:6px}
 .ssl-page .field.invalid .err{display:block}
 .ssl-page .phone-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px}
@@ -360,7 +400,7 @@ body:has(.ssl-page) #main-content{position:relative;z-index:1}
 .ssl-page .field label{font-size:14px}
 .ssl-page .btn{font-size:1rem;letter-spacing:.01em;padding:15px 38px}
 /* small text and form data use the Medium cut so they stay crisp at small sizes */
-.ssl-page .field input,.ssl-page .field select,.ssl-page .stepper input,.ssl-page .site-nav a,.ssl-page .field .hint,.ssl-page .field .err,.ssl-page .legend-note,.ssl-page .vessel-head .days,
+.ssl-page .field input,.ssl-page .field select,.ssl-page .rank-btn,.ssl-page .rank-search,.ssl-page .rank-opt,.ssl-page .stepper input,.ssl-page .site-nav a,.ssl-page .field .hint,.ssl-page .field .err,.ssl-page .legend-note,.ssl-page .vessel-head .days,
 .ssl-page .track .bar,.ssl-page .track-scale,.ssl-page .seatime-label,.ssl-page .seatime-empty,.ssl-page .seatime .warn,.ssl-page .crumbs,.ssl-page .checklist li span,.ssl-page .assure p,
 .ssl-page .intro .contact, .ssl-page .form-head p, .ssl-page .route span, .ssl-page .link-btn{font-weight:500}
 .ssl-page .legend-note, .ssl-page .checklist li span, .ssl-page .assure p, .ssl-page .intro .contact, .ssl-page .route span{font-weight:300;font-size:15px}
