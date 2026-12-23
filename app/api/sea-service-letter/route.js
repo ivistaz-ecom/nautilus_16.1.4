@@ -11,10 +11,21 @@ function pad(n) {
   return String(n).padStart(2, "0")
 }
 
-function fallbackRef() {
+function formatRef(raw) {
   const d = new Date()
-  const serial = String(Math.floor(100 + Math.random() * 900))
-  return `NSIPL/CHN/${d.getFullYear()}/${pad(d.getMonth() + 1)}/${serial}/ST`
+  const match = String(raw || "").match(
+    /NSIPL\/(?:[A-Z]+\/)?(\d{4})\/(\d{1,2})\/(\d+)\/ST/i
+  )
+  const year = match ? match[1] : String(d.getFullYear())
+  const month = match ? String(Number(match[2])).padStart(2, "0") : pad(d.getMonth() + 1)
+  const serial = match
+    ? String(Number(match[3]))
+    : String(Math.floor(100 + Math.random() * 900))
+  return `NSIPL/${year}/${month}/${serial}/ST`
+}
+
+function fallbackRef() {
+  return formatRef("")
 }
 
 function extractRef(json) {
@@ -147,7 +158,7 @@ export async function POST(request) {
       )
     }
 
-    const ref = extractRef(json) || fallbackRef()
+    const ref = formatRef(extractRef(json) || fallbackRef())
 
     console.info("[sea-service-letter] submitted", {
       ref,

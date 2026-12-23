@@ -5,14 +5,14 @@ window.__sslBooted = true;
    CONFIG: everything the developer needs to change lives here
    ========================================================= */
 const CONFIG = {
-  // POST endpoint that stores the request and returns { ref: "NSIPL/CHN/2026/11/422/ST" }.
+  // POST endpoint that stores the request and returns { ref: "NSIPL/2026/12/1/ST" }.
   // Leave null to run in demo mode (ref generated in the browser).
   submitEndpoint: "/api/sea-service-letter",
   // Show the internal letter preview under the form after submit. Set false in production.
   showInternalPreview: false,
   // Page the QR code points to; it should look up the ref and confirm the letter is genuine.
   verifyUrl: "https://www.nautilusshipping.com/verify-sea-service",
-  refPrefix: "NSIPL/CHN",
+  refPrefix: "NSIPL",
   refSuffix: "ST",
   issuingCity: "CHENNAI",
   rpslNo: "RPSL - CHN - 012",
@@ -587,11 +587,18 @@ $("#ssForm").addEventListener("submit", async e=>{
 });
 
 /* Posts to /api/sea-service-letter, which forwards to the Nemo API. */
+function formatRef(raw){
+  const d = new Date();
+  const match = String(raw || "").match(/NSIPL\/(?:[A-Z]+\/)?(\d{4})\/(\d{1,2})\/(\d+)\/ST/i);
+  const year = match ? match[1] : String(d.getFullYear());
+  const month = match ? String(Number(match[2])).padStart(2,"0") : pad(d.getMonth()+1);
+  const serial = match ? String(Number(match[3])) : String(Math.floor(100+Math.random()*900));
+  return `${CONFIG.refPrefix}/${year}/${month}/${serial}/${CONFIG.refSuffix}`;
+}
+
 async function submitApplication(payload){
   if(!CONFIG.submitEndpoint){
-    const d = new Date();
-    const serial = String(Math.floor(100+Math.random()*900));
-    return `${CONFIG.refPrefix}/${d.getFullYear()}/${pad(d.getMonth()+1)}/${serial}/${CONFIG.refSuffix}`;
+    return formatRef("");
   }
 
   const fd = new FormData();
@@ -613,7 +620,7 @@ async function submitApplication(payload){
     throw new Error(apiMsg);
   }
 
-  return json?.ref || `${CONFIG.refPrefix}/${new Date().getFullYear()}/${pad(new Date().getMonth()+1)}/000/${CONFIG.refSuffix}`;
+  return formatRef(json?.ref || "");
 }
 
 function showDone(d){
