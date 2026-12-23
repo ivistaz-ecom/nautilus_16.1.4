@@ -4,6 +4,7 @@ import ConditionalFooter from "@/components/ConditionalFooter/ConditionalFooter"
 import ScrollButton from "@/components/ScrollButton/ScrollButton"
 import ScrollToTop from "@/components/ScrollToTop/ScrollToTop"
 import Script from "next/script"
+import MetaPixel from "@/components/MetaPixel/MetaPixel"
 
 //import CookieConsentComponent from "@/components/CookieConsent/CookieConsent"
 //import "vanilla-cookieconsent/dist/cookieconsent.css"
@@ -48,6 +49,23 @@ export default function RootLayout({ children }) {
         </Script>
         {/* End Google Tag Manager */}
 
+        {/* Meta Pixel Code */}
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '2595072507917264');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        {/* End Meta Pixel Code */}
+
         {/* GA is loaded via GTM (GTM-MC9BP82) — avoid duplicate gtag.js on first load (hurts TBT). */}
 
         {/* Apollo Tracking — deferred until idle so it does not compete with LCP */}
@@ -88,6 +106,18 @@ export default function RootLayout({ children }) {
           ></iframe>
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+
+        {/* Meta Pixel Code (noscript) */}
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=2595072507917264&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+        {/* End Meta Pixel Code (noscript) */}
 
         <script
           id="organization-schema"
@@ -147,6 +177,7 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
+        <MetaPixel />
         <ScrollToTop />
         <Script id="disable-scroll-restoration" strategy="afterInteractive">
           {`
