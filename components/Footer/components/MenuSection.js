@@ -215,8 +215,7 @@ const MenuSection = () => {
               </a>
             </div>
           <div className="space-y-3 text-ce flex flex-col items-center">
-            <p className="text-xs md:text-base tracking-wide">RPSL No: RPSL/CHN/012</p>
-            <p className="text-xs md:text-base tracking-wide">Exp. Date: 29-12-2026</p>
+            <p className="text-xs md:text-base tracking-wide">RPSL No: RPSL/CHN/012</p>           
             <p className="text-xs md:text-base tracking-wide">
               An ISO 9001:2015 <br/> Certified Company
             </p>

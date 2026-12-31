@@ -69,6 +69,12 @@ export const ourExpertiseList = [
     imageUrl: "/home-page/our-marine-services/image04.webp",
     link: "/service/commercial-services",
   },
+  {
+    title: "Naval Services",
+    desc: "Executing naval and defence projects requires a precise balance of engineering expertise, strict regulatory compliance, and rapid on-ground execution.",
+    imageUrl: "/service/image05.webp",
+    link: "/service/naval-services",
+  },
 ]
 
 export const ourFleetList = [
@@ -240,6 +246,12 @@ export const ourMarineServicesList = [
     desc: "Offering practical commercial solutions to enhance your fleet’s profitability and operational efficiency.",
     imageUrl: "/home-page/our-marine-services/image04.webp",
     link: "/service/commercial-services",
+  },
+  {
+    title: "Naval Services",
+    desc: "Executing naval and defence projects requires a precise balance of engineering expertise, strict regulatory compliance, and rapid on-ground execution.",
+    imageUrl: "/service/image05.webp",
+    link: "/service/naval-services",
   },
 ]
 

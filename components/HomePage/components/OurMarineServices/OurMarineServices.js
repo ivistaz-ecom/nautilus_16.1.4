@@ -84,7 +84,7 @@ const OurMarineServices = () => {
                       height={400}
                       alt={item.title}
                       sizes="(max-width: 767px) 300px, 470px"
-                      className="w-full max-w-[300px] md:max-w-[470px] h-auto object-contain"
+                      className="w-full max-w-[300px] md:max-w-[470px] h-auto object-contain rounded-2xl"
                       loading="lazy"
                     />
                   </div>
