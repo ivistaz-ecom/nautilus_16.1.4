@@ -17,7 +17,7 @@ const Company = () => {
   const faqs = [
     {
       ques: "How has Nautilus Shipping evolved over the years?",
-      ans: "Starting as a dedicated crewing company, we have grown into a full-service ship management provider, offering technical, inspection, and commercial solutions.",
+      ans: "Starting as a dedicated crewing company, we have grown into a full-service ship management provider, offering technical, naval, and commercial solutions.",
     },
     {
       ques: "What makes Nautilus Shipping a preferred choice for shipowners?",

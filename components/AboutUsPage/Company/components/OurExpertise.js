@@ -71,7 +71,7 @@ const OurExpertise = () => {
                         width={450}
                         height={600}
                         alt={item.title}
-                        className="hidden md:block absolute right-0 -top-1/3"
+                        className="hidden md:block absolute right-0 -top-1/3 w-[450px] h-auto rounded-2xl object-cover"
                         data-aos={`${
                           index % 2 === 0 ? "flip-left" : "flip-right"
                         }`}
